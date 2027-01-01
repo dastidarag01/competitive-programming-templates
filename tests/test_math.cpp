@@ -7,6 +7,7 @@
 using namespace std;
 
 #include "math/combinatorics.hpp"
+#include "math/matrix.hpp"
 #include "math/modint.hpp"
 #include "math/number_theory.hpp"
 #include "math/sieve.hpp"
@@ -177,10 +178,47 @@ void testCombinatorics() {
     cout << "[PASS] Combinatorics & PascalTable\n";
 }
 
+void testMatrix() {
+    constexpr long long mod = 1000000007LL;
+    using Mat = Matrix<mod>;
+
+    // Non-square multiplication check: (2x3) * (3x2)
+    Mat a(2, 3), b(3, 2);
+    a[0][0] = 1; a[0][1] = 2; a[0][2] = 3;
+    a[1][0] = 4; a[1][1] = 5; a[1][2] = 6;
+    b[0][0] = 7; b[0][1] = 8;
+    b[1][0] = 9; b[1][1] = 10;
+    b[2][0] = 11; b[2][1] = 12;
+    Mat prod = a * b;
+    assert(prod.rows() == 2 && prod.cols() == 2);
+    assert(prod[0][0] == 58 && prod[0][1] == 64);
+    assert(prod[1][0] == 139 && prod[1][1] == 154);
+
+    // Addition, subtraction, identity, pow(0)
+    Mat id = Mat::identity(2);
+    assert(prod.pow(0) == id);
+    assert(prod * id == prod);
+    assert((prod + id) - id == prod);
+
+    // Fibonacci recurrence via Matrix::pow
+    Mat fib(2, 2);
+    fib[0][0] = 1; fib[0][1] = 1;
+    fib[1][0] = 1; fib[1][1] = 0;
+    ModInt<mod> f0 = 0, f1 = 1;
+    for (int n = 0; n <= 50; n++) {
+        assert(fib.pow(n)[0][1] == f0);
+        ModInt<mod> next = f0 + f1;
+        f0 = f1;
+        f1 = next;
+    }
+    cout << "[PASS] Matrix\n";
+}
+
 int main() {
     testModInt();
     testNumberTheory();
     testSieve();
     testCombinatorics();
+    testMatrix();
     return 0;
 }

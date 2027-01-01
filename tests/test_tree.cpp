@@ -7,7 +7,9 @@
 
 using namespace std;
 
+#include "data_structures/fenwick_tree.hpp"
 #include "tree/diameter.hpp"
+#include "tree/euler_tour.hpp"
 #include "tree/lca.hpp"
 
 void buildParentDepth(
@@ -132,8 +134,77 @@ void testTreeDiameter() {
     cout << "[PASS] treeDiameter\n";
 }
 
+void testEulerTour() {
+    mt19937 rng(904);
+
+    // Single node edge case
+    EulerTour single(vector<vector<int>>(1), 0);
+    assert(single.entry(0) == 0 && single.exit(0) == 0);
+    assert(single.subtreeSize(0) == 1);
+    assert(single.isAncestor(0, 0));
+    assert(single.flatOrder() == (vector<int>{0}));
+
+    for (int trial = 0; trial < 20; trial++) {
+        int n = 2 + static_cast<int>(rng() % 35);
+        vector<vector<int>> adj(n);
+        for (int u = 1; u < n; u++) {
+            int p = static_cast<int>(rng() % u);
+            adj[u].push_back(p);
+            adj[p].push_back(u);
+        }
+
+        int root = (trial % 2 == 0) ? 0 : static_cast<int>(rng() % n);
+        EulerTour tour(adj, root);
+        vector<int> parent(n, -1), depth(n, 0);
+        buildParentDepth(root, -1, 0, adj, parent, depth);
+
+        // Verify flatOrder consistency
+        assert(static_cast<int>(tour.flatOrder().size()) == n);
+        for (int u = 0; u < n; u++) {
+            assert(tour.flatOrder()[tour.entry(u)] == u);
+        }
+
+        // Verify isAncestor and subtreeSize against parent walk
+        for (int u = 0; u < n; u++) {
+            int expectedSize = 0;
+            for (int v = 0; v < n; v++) {
+                int cur = v;
+                while (cur != -1 && cur != u) cur = parent[cur];
+                bool anc = (cur == u);
+                assert(tour.isAncestor(u, v) == anc);
+                if (anc) expectedSize++;
+            }
+            assert(tour.subtreeSize(u) == expectedSize);
+        }
+
+        // Integration test: EulerTour + FenwickTree for subtree sum queries
+        vector<long long> vals(n);
+        FenwickTree ft(n);
+        for (int u = 0; u < n; u++) {
+            vals[u] = static_cast<long long>(rng() % 100) - 50;
+            ft.update(tour.entry(u), vals[u]);
+        }
+        for (int step = 0; step < 50; step++) {
+            int u = static_cast<int>(rng() % n);
+            if (step % 2 == 0) {
+                long long delta = static_cast<long long>(rng() % 20) - 10;
+                vals[u] += delta;
+                ft.update(tour.entry(u), delta);
+            } else {
+                long long expectedSum = 0;
+                for (int v = 0; v < n; v++) {
+                    if (tour.isAncestor(u, v)) expectedSum += vals[v];
+                }
+                assert(ft.rangeQuery(tour.entry(u), tour.exit(u)) == expectedSum);
+            }
+        }
+    }
+    cout << "[PASS] EulerTour (+ FenwickTree integration)\n";
+}
+
 int main() {
     testLCA();
     testTreeDiameter();
+    testEulerTour();
     return 0;
 }
