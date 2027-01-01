@@ -22,11 +22,11 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y clang
 
       - name: Build and run tests (${{ matrix.cxx }})
-        run: make test CXX=${{ matrix.cxx }}
+        run: make test CXX=${{ matrix.cxx }} && make clean
 
       - name: Check LF line endings
         run: |
-          if grep -rl $'\r' . --exclude-dir=.git; then
+          if grep -rl $'\r' . --exclude-dir=.git --exclude-dir=build; then
             echo "Found CRLF line endings"
             exit 1
           fi
