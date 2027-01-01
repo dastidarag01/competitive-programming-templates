@@ -4,7 +4,16 @@
 #include <utility>
 #include <vector>
 
-// 0-based Tarjan's Strongly Connected Components in topological order (compId[u] <= compId[v])
+/*
+ * Tarjan's Strongly Connected Components for directed graphs — 0-based [0, n - 1].
+ * Complexity: O(V + E).
+ * Notes: Handles disconnected graphs. Component IDs are in topological order (compId[u] <= compId[v]).
+ * Usage:
+ *   TarjanSCC scc(adj);
+ *   int c = scc.compId(u);
+ *   int total = scc.componentCount();
+ *   auto dag = scc.condensationGraph();   // deduplicated DAG over [0, total - 1]
+ */
 class TarjanSCC {
 private:
     int n, timer, compCount;

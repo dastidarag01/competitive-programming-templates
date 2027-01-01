@@ -1,7 +1,19 @@
 #pragma once
 #include <vector>
 
-// Dynamic vector-backed bitwise trie for non-negative integers up to maxBits bits
+/*
+ * Dynamic vector-backed Binary Trie for non-negative integers in [0, 2^bits - 1].
+ * Complexity: O(bits) per operation (~12 B/node, zero leaks).
+ * Notes:
+ *   - erase(x) is safe even if x is absent (returns false).
+ *   - maxXor(x) and minXor(x) return -1 if the trie is empty.
+ * Usage:
+ *   BinaryTrie trie(30, 2 * n);      // optional reserveNodes hint
+ *   trie.insert(x);
+ *   int cnt = trie.countXorGreater(x, k);
+ *   long long best = trie.maxXor(x);
+ *   trie.erase(x);
+ */
 class BinaryTrie {
 private:
     struct Node {

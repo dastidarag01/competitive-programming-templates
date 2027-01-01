@@ -1,7 +1,16 @@
 #pragma once
 #include <vector>
 
-// 0-based Lowest Common Ancestor using binary lifting
+/*
+ * Lowest Common Ancestor via binary lifting — 0-based [0, n - 1].
+ * Complexity: O(n log n) build & space, O(log n) lca/dist/kthAncestor, O(1) isAncestor.
+ * Notes: kthAncestor(u, k) returns -1 if k < 0 or k > depth[u].
+ * Usage:
+ *   LCA tree(adj);                   // root defaults to 0; or LCA tree(adj, root);
+ *   int c = tree.lca(u, v);
+ *   int d = tree.dist(u, v);
+ *   int p = tree.kthAncestor(u, k);
+ */
 class LCA {
 private:
     int n, maxLog, timer;

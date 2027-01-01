@@ -1,7 +1,15 @@
 #pragma once
 #include <vector>
 
-// 0-based Lazy Segment Tree: range add and range sum query
+/*
+ * Lazy Segment Tree: range add and range sum query — 0-based [0, n - 1], inclusive [l, r].
+ * Complexity: O(n) build, O(log n) update & query.
+ * Notes: Returns 0 if l > r or tree is empty.
+ * Usage:
+ *   LazySegTreeSum st(arr);
+ *   st.update(l, r, delta);
+ *   long long total = st.query(l, r);
+ */
 class LazySegTreeSum {
 private:
     int n;

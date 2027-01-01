@@ -2,7 +2,15 @@
 #include <vector>
 #include "math/modint.hpp"
 
-// Dense matrix over ModInt<MOD> with binary exponentiation
+/*
+ * Dense matrix over ModInt<MOD> with binary exponentiation.
+ * Complexity: O(r * c * k) multiply, O(n^3 log exp) pow().
+ * Notes: pow(exp) requires a square matrix and exp >= 0; pow(0) returns identity.
+ * Usage:
+ *   Matrix<1000000007> fib(2, 2);
+ *   fib[0][0] = fib[0][1] = fib[1][0] = 1;
+ *   auto ans = fib.pow(n)[0][1];     // n-th Fibonacci number mod 1e9+7
+ */
 template <long long MOD>
 class Matrix {
 private:

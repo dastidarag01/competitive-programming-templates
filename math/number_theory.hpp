@@ -1,7 +1,11 @@
 #pragma once
 #include <cstdlib>
 
-// Euclidean GCD (returns non-negative value)
+/*
+ * Euclidean GCD (always returns non-negative value; gcdLong(0, 0) == 0).
+ * Complexity: O(log min(|a|, |b|)).
+ * Usage: long long g = gcdLong(a, b);
+ */
 inline long long gcdLong(long long a, long long b) {
     a = llabs(a);
     b = llabs(b);
@@ -13,7 +17,11 @@ inline long long gcdLong(long long a, long long b) {
     return a;
 }
 
-// Euler's totient function phi(n) in O(sqrt(n))
+/*
+ * Euler's totient function phi(n): count of integers in [1, n] coprime to n.
+ * Complexity: O(sqrt(n)). Returns 0 for n <= 0.
+ * Usage: long long p = eulerPhi(n);
+ */
 inline long long eulerPhi(long long n) {
     if (n <= 0) return 0;
     long long res = n;
@@ -32,7 +40,12 @@ inline long long eulerPhi(long long n) {
     return res;
 }
 
-// Binary exponentiation: computes (base^exp) % mod with modPow(0, 0, mod) == 1 (for mod > 1)
+/*
+ * Binary exponentiation: computes (base^exp) % mod for runtime modulus.
+ * Complexity: O(log exp).
+ * Notes: modPow(0, 0, mod) == 1 (for mod > 1); returns 0 if mod == 1 or exp < 0.
+ * Usage: long long p = modPow(base, exp, mod);
+ */
 inline long long modPow(long long base, long long exp, long long mod) {
     if (mod == 1 || exp < 0) return 0;
     long long res = 1;
@@ -46,7 +59,11 @@ inline long long modPow(long long base, long long exp, long long mod) {
     return res;
 }
 
-// Modular multiplicative inverse using Fermat's Little Theorem (requires prime mod and a % mod != 0)
+/*
+ * Modular multiplicative inverse via Fermat's Little Theorem (prime mod, a % mod != 0).
+ * Complexity: O(log mod).
+ * Usage: long long inv = modInv(a, mod);
+ */
 inline long long modInv(long long a, long long mod) {
     return modPow(a, mod - 2, mod);
 }

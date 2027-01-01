@@ -4,7 +4,15 @@
 #include <utility>
 #include <vector>
 
-// 0-based Dijkstra's algorithm for non-negative edge weights: adj[u] = {{v, weight}, ...}
+/*
+ * Dijkstra's shortest paths for non-negative edge weights — 0-based [0, n - 1].
+ * Complexity: O((V + E) log V).
+ * Notes: Unreachable vertices have distance INF (4e18). Do NOT use with negative weights.
+ * Usage:
+ *   vector<vector<pair<int, long long>>> adj(n);
+ *   adj[u].push_back({v, w});
+ *   vector<long long> dist = dijkstra(adj, src);
+ */
 inline vector<long long> dijkstra(const vector<vector<pair<int, long long>>>& adj, int src) {
     constexpr long long INF = 4000000000000000000LL;
     int n = static_cast<int>(adj.size());

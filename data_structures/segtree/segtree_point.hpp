@@ -1,7 +1,15 @@
 #pragma once
 #include <vector>
 
-// 0-based Segment Tree: point assignment and range minimum query
+/*
+ * Segment Tree: point assignment and range minimum query — 0-based [0, n - 1].
+ * Complexity: O(n) build, O(log n) update & query.
+ * Notes: To customize operation (e.g., sum/max/gcd), edit Node default and merge().
+ * Usage:
+ *   SegTreePoint st(arr);
+ *   st.update(idx, newVal);          // assigns arr[idx] = newVal
+ *   long long mn = st.query(l, r).val;
+ */
 class SegTreePoint {
 public:
     static constexpr long long INF = 4000000000000000000LL;

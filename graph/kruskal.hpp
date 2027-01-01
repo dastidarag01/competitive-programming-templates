@@ -14,7 +14,15 @@ struct MSTResult {
     bool isConnected;
 };
 
-// 0-based Kruskal's Minimum Spanning Tree / Forest using DSU
+/*
+ * Kruskal's Minimum Spanning Tree / Forest using DSU — 0-based [0, n - 1].
+ * Complexity: O(E log E).
+ * Notes: If disconnected, computes a Minimum Spanning Forest and sets isConnected = false.
+ * Usage:
+ *   vector<WeightedEdge> edges = {{u, v, w}, ...};
+ *   MSTResult res = kruskalMST(n, edges);
+ *   // res.totalWeight, res.edges, res.isConnected
+ */
 inline MSTResult kruskalMST(int n, vector<WeightedEdge> edges) {
     sort(edges.begin(), edges.end(), [](const WeightedEdge& a, const WeightedEdge& b) {
         return a.weight < b.weight;

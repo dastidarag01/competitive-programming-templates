@@ -3,7 +3,13 @@
 #include <functional>
 #include <vector>
 
-// 0-based tree diameter (edge count of longest simple path) in O(n)
+/*
+ * Tree diameter (edge count of longest simple path) — 0-based [0, n - 1].
+ * Complexity: O(n).
+ * Notes: Returns 0 if n <= 1. Assumes adj is a connected undirected tree.
+ * Usage:
+ *   int diam = treeDiameter(adj);
+ */
 inline int treeDiameter(const vector<vector<int>>& adj) {
     int n = static_cast<int>(adj.size());
     if (n <= 1) return 0;

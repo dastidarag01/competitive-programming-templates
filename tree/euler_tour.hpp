@@ -1,7 +1,16 @@
 #pragma once
 #include <vector>
 
-// 0-based Euler Tour flattening: subtree of u corresponds to inclusive range [entry(u), exit(u)]
+/*
+ * Euler Tour subtree flattening — 0-based [0, n - 1].
+ * Complexity: O(n) build, O(1) queries.
+ * Notes: Subtree of u maps to inclusive range [entry(u), exit(u)] for FenwickTree / SegTree.
+ * Usage:
+ *   EulerTour tour(adj);             // or EulerTour tour(adj, root);
+ *   FenwickTree ft(n);
+ *   for (int u = 0; u < n; u++) ft.update(tour.entry(u), val[u]);
+ *   long long subSum = ft.rangeQuery(tour.entry(u), tour.exit(u));
+ */
 class EulerTour {
 private:
     int n, timer;

@@ -3,7 +3,16 @@
 #include <utility>
 #include <vector>
 
-// 0-based Disjoint Set Union with path compression and union by size
+/*
+ * Disjoint Set Union (Union-Find) — 0-based [0, n - 1], path compression + union by size.
+ * Complexity: O(n) space, amortized O(alpha(n)) per operation.
+ * Notes: merge(u, v) returns true only if u and v were in different components.
+ * Usage:
+ *   DSU dsu(n);
+ *   if (dsu.merge(u, v)) mstEdges++;
+ *   bool connected = dsu.same(u, v);
+ *   int sz = dsu.size(u), comps = dsu.componentCount();
+ */
 class DSU {
 private:
     int components;

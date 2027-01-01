@@ -1,7 +1,14 @@
 #pragma once
 #include <vector>
 
-// 0-based Lazy Segment Tree: range add and point query
+/*
+ * Lazy Segment Tree: range add and point query — 0-based [0, n - 1], inclusive [l, r].
+ * Complexity: O(n) build, O(log n) update & query.
+ * Usage:
+ *   LazySegTreePoint st(arr);
+ *   st.update(l, r, delta);          // adds delta to arr[l..r]
+ *   long long val = st.query(idx);
+ */
 class LazySegTreePoint {
 private:
     int n;

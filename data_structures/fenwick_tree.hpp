@@ -1,7 +1,18 @@
 #pragma once
 #include <vector>
 
-// 0-based Fenwick Tree (Binary Indexed Tree) for prefix/range sums
+/*
+ * Fenwick Tree (Binary Indexed Tree) — 0-based [0, n - 1], point add & prefix/range sum.
+ * Complexity: O(n) build from vector, O(log n) update / query / kth.
+ * Notes:
+ *   - prefixQuery(-1) == 0 and rangeQuery(l, r) == 0 when l > r.
+ *   - kth(k) requires all values >= 0; returns 0 if k <= 0, or n if total sum < k.
+ * Usage:
+ *   FenwickTree ft(arr);             // or FenwickTree ft(n);
+ *   ft.update(idx, delta);
+ *   long long s = ft.rangeQuery(l, r);
+ *   int pos = ft.kth(k);             // smallest idx with prefixQuery(idx) >= k
+ */
 class FenwickTree {
 private:
     int n;

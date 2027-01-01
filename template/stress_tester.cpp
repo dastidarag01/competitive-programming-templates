@@ -1,3 +1,11 @@
+/*
+ * Generic randomized stress tester for finding counterexamples against brute force.
+ * Usage:
+ *   1. Edit generateArray() to produce random small inputs.
+ *   2. Put your slow, obviously-correct logic in bruteForce().
+ *   3. Put your candidate solution in fastSolution().
+ *   4. Run: g++ -std=c++17 -O2 template/stress_tester.cpp -o stress && ./stress
+ */
 #if defined(__GNUC__) && !defined(__clang__)
 #include <bits/stdc++.h>
 #else

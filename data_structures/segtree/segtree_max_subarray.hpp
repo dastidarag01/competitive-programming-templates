@@ -2,7 +2,15 @@
 #include <algorithm>
 #include <vector>
 
-// 0-based Segment Tree: point assignment and maximum non-empty subarray sum query
+/*
+ * Segment Tree: point assignment and max non-empty subarray sum — 0-based [0, n - 1].
+ * Complexity: O(n) build, O(log n) update & query.
+ * Notes: Safe on all-negative arrays; out-of-range Node has empty == true.
+ * Usage:
+ *   SegTreeMaxSubarray st(arr);
+ *   st.update(idx, newVal);
+ *   long long ans = st.query(l, r).best;
+ */
 class SegTreeMaxSubarray {
 public:
     struct Node {

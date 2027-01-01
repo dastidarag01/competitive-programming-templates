@@ -1,8 +1,16 @@
 #pragma once
 #include <iostream>
 
-// Compile-time modular integer arithmetic over [0, MOD - 1]
-// Example: using Mint = ModInt<998244353>;
+/*
+ * Compile-time modular integer over [0, MOD - 1] with overloaded operators.
+ * Complexity: O(1) add/sub/mul, O(log exp) pow/inv.
+ * Notes: inv(), operator/, and negative pow() require prime MOD and non-zero divisor.
+ * Usage:
+ *   using Mint = ModInt<998244353>;
+ *   Mint a = -3, b = 5;
+ *   Mint c = (a + b) * Mint(2).pow(10) / b;
+ *   cout << c << '\n';
+ */
 template <long long MOD>
 class ModInt {
     static_assert(MOD > 0, "MOD must be positive");

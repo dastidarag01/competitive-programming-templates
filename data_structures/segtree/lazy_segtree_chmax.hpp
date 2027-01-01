@@ -1,7 +1,17 @@
 #pragma once
 #include <vector>
 
-// 0-based Lazy Segment Tree: range chmax update and range max query with ID tracking
+/*
+ * Lazy Segment Tree: range chmax and range max query with ID tracking — 0-based [0, n - 1].
+ * Complexity: O(n) build, O(log n) update & query.
+ * Notes: Ties break in favor of larger id. Supports negative values via hasLazy flag.
+ * Usage:
+ *   vector<LazySegTreeChmax::Node> init(n);
+ *   for (int i = 0; i < n; i++) init[i] = {arr[i], i};
+ *   LazySegTreeChmax st(init);
+ *   st.update(l, r, {newVal, queryId});
+ *   auto best = st.query(l, r);      // best.val, best.id
+ */
 class LazySegTreeChmax {
 public:
     static constexpr long long NEG_INF = -4000000000000000000LL;

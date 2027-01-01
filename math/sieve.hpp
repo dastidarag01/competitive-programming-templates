@@ -2,7 +2,15 @@
 #include <utility>
 #include <vector>
 
-// Smallest Prime Factor (SPF) sieve for O(log x) prime factorization
+/*
+ * Smallest Prime Factor (SPF) sieve for fast primality tests and factorization.
+ * Complexity: O(maxN log log maxN) build, O(1) isPrime/spf, O(log x) factorize.
+ * Notes: Valid queries are 0 <= x <= maxN (factorize requires 1 <= x <= maxN).
+ * Usage:
+ *   Sieve sieve(1000000);
+ *   bool prime = sieve.isPrime(x);
+ *   auto pf = sieve.factorize(x);    // sorted {prime, exponent} pairs
+ */
 class Sieve {
 private:
     int limit;

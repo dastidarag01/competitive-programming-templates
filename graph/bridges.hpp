@@ -3,8 +3,18 @@
 #include <utility>
 #include <vector>
 
-// 0-based Tarjan's algorithm for bridges and articulation points in undirected graphs
-// Handles disconnected graphs, self-loops, and parallel edges
+/*
+ * Tarjan's bridges and articulation points for undirected graphs — 0-based [0, n - 1].
+ * Complexity: O(V + E).
+ * Notes:
+ *   - Add both u->v and v->u to adj. Safe on disconnected graphs, self-loops, multi-edges.
+ *   - Bridges are sorted pairs {min(u, v), max(u, v)}; articulation points are sorted unique.
+ * Usage:
+ *   BridgesAndArticulation ba(adj);
+ *   auto bridges = ba.getBridges();
+ *   auto artPts = ba.getArticulationPoints();
+ *   bool cut = ba.isArticulationPoint(u);
+ */
 class BridgesAndArticulation {
 private:
     int n, timer;

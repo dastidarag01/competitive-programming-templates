@@ -2,7 +2,14 @@
 #include <queue>
 #include <vector>
 
-// 0-based Kahn's topological sort; returns empty vector if graph contains a cycle
+/*
+ * Kahn's topological sort (BFS) for directed graphs — 0-based [0, n - 1].
+ * Complexity: O(V + E).
+ * Notes: Returns an empty vector if the graph contains a cycle.
+ * Usage:
+ *   vector<int> order = topoSort(adj);
+ *   if (order.empty() && !adj.empty()) { // cycle detected }
+ */
 inline vector<int> topoSort(const vector<vector<int>>& adj) {
     int n = static_cast<int>(adj.size());
     vector<int> indegree(n, 0);

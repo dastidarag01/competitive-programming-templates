@@ -5,7 +5,14 @@
 #include <utility>
 #include <vector>
 
-// 0-based Grid BFS with obstacles (-1 if unreachable or blocked)
+/*
+ * 4-directional Grid BFS with obstacles — 0-based [0, rows - 1] x [0, cols - 1].
+ * Complexity: O(rows * cols).
+ * Notes: Blocked or unreachable cells (or invalid/blocked start) have distance -1.
+ * Usage:
+ *   vector<vector<int>> dist = gridBfs(grid, startR, startC);      // '#' blocked
+ *   vector<vector<int>> d2 = gridBfs(grid, startR, startC, 'X');   // custom wall
+ */
 inline vector<vector<int>> gridBfs(
     const vector<string>& grid,
     int startR,
@@ -41,7 +48,11 @@ inline vector<vector<int>> gridBfs(
     return dist;
 }
 
-// 0-based Grid BFS on an empty rows x cols grid
+/*
+ * 4-directional Grid BFS on an empty rows x cols grid — 0-based.
+ * Usage:
+ *   vector<vector<int>> dist = gridBfs(rows, cols, startR, startC);
+ */
 inline vector<vector<int>> gridBfs(int rows, int cols, int startR, int startC) {
     vector<string> emptyGrid(rows, string(cols, '.'));
     return gridBfs(emptyGrid, startR, startC, '#');

@@ -2,7 +2,14 @@
 #include <vector>
 #include "math/modint.hpp"
 
-// O(maxN) precomputation for O(1) nCr and nPr queries returning ModInt<MOD> (prime MOD)
+/*
+ * Precomputed factorials & inverse factorials over ModInt<MOD> (prime MOD).
+ * Complexity: O(maxN) build, O(1) nCr / nPr / factorial / invFactorial.
+ * Notes: Returns 0 if r < 0 or r > n; nCr(0, 0) == 1.
+ * Usage:
+ *   Combinatorics<998244353> comb(200000);
+ *   auto ways = comb.nCr(n, r);      // returns ModInt<998244353>
+ */
 template <long long MOD>
 class Combinatorics {
 private:
@@ -40,7 +47,14 @@ public:
     }
 };
 
-// Pascal's triangle table for O(1) nCr modulo any integer (works for composite/runtime mod)
+/*
+ * Pascal's triangle table for O(1) nCr modulo any runtime (including composite) modulus.
+ * Complexity: O(maxN^2) build & space, O(1) nCr.
+ * Notes: Returns 0 if r < 0 or r > n; nCr(0, 0) == 1 (for mod > 1).
+ * Usage:
+ *   PascalTable pascal(500, mod);
+ *   long long ways = pascal.nCr(n, r);
+ */
 class PascalTable {
 private:
     int limit;

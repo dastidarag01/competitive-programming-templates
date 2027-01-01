@@ -2,7 +2,17 @@
 #include <algorithm>
 #include <vector>
 
-// 0-based Sparse Table for static range queries
+/*
+ * Sparse Table for static range queries — 0-based [0, n - 1], inclusive [l, r].
+ * Complexity: O(n log n) build & space; O(1) queryIdempotent, O(log n) queryAssociative.
+ * Notes:
+ *   - Default is range minimum. Presets for combine() / IDENTITY:
+ *     min: min(a, b), 4e18  |  max: max(a, b), -4e18  |  gcd: std::gcd(a, b), 0
+ * Usage:
+ *   SparseTable st(arr);
+ *   long long mn = st.queryIdempotent(l, r);   // O(1) for min/max/gcd/AND/OR
+ *   long long sm = st.queryAssociative(l, r);  // O(log n) for sum/XOR
+ */
 class SparseTable {
 private:
     int n, maxLog;

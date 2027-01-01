@@ -6,7 +6,15 @@
 #include <utility>
 #include <vector>
 
-// 0-based double rolling polynomial hash with randomized shared base (anti-hack)
+/*
+ * Double rolling polynomial hash with a shared randomized base (anti-hack) — 0-based.
+ * Complexity: O(n) build, O(1) getHash / equalSubstr.
+ * Notes: Ranges [l, r] are inclusive. Hashes from different RollingHash instances are comparable.
+ * Usage:
+ *   RollingHash ha(a), hb(b);
+ *   bool same = ha.getHash(l1, r1) == hb.getHash(l2, r2);
+ *   bool eq = ha.equalSubstr(l1, r1, l2, r2);
+ */
 class RollingHash {
 private:
     static constexpr long long MOD1 = 1000000007LL;

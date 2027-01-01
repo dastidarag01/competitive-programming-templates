@@ -1,3 +1,13 @@
+/*
+ * Contest starter template (macro-free C++17, portable across GCC & Clang).
+ * Compile:
+ *   g++ -std=c++17 -O2 -Wall -Wextra sol.cpp -o sol
+ *   g++ -std=c++17 -O2 -DLOCAL -fsanitize=address,undefined sol.cpp -o sol
+ *   clang++ -std=c++17 -O2 -Wl,-stack_size,0x10000000 sol.cpp -o sol  (macOS 256MB stack)
+ * Notes:
+ *   - trace(x, y) prints to stderr only when compiled with -DLOCAL.
+ *   - For single-test problems, comment out `cin >> testCases;`.
+ */
 #if defined(__GNUC__) && !defined(__clang__)
 #include <bits/stdc++.h>
 #else
@@ -47,7 +57,8 @@ void debugPrint(const char* names, T&& arg, Args&&... args) {
 [[maybe_unused]] constexpr ll INF = 4e18;
 [[maybe_unused]] constexpr ll MOD = 1000000007LL;
 
-// Interactive query helper (always flushes output)
+// Interactive query helper: prints "? v0 v1 ...", flushes stdout, and reads the judge's reply.
+// Usage: long long res = ask({l, r});
 ll ask(const vector<ll>& query) {
     cout << "?";
     for (ll val : query) {

@@ -3,7 +3,15 @@
 #include <utility>
 #include <vector>
 
-// 0-based 0-1 BFS for edge weights in {0, 1}; returns -1 for unreachable vertices
+/*
+ * 0-1 BFS for graphs with edge weights strictly in {0, 1} — 0-based [0, n - 1].
+ * Complexity: O(V + E).
+ * Notes: Unreachable vertices have distance -1.
+ * Usage:
+ *   vector<vector<pair<int, int>>> adj(n);
+ *   adj[u].push_back({v, w});        // w is 0 or 1
+ *   vector<int> dist = bfs01(adj, src);
+ */
 inline vector<int> bfs01(const vector<vector<pair<int, int>>>& adj, int src) {
     constexpr int INF = 1000000000;
     int n = static_cast<int>(adj.size());
