@@ -1,6 +1,5 @@
 #pragma once
 #include <cstdlib>
-#include <utility>
 
 // Euclidean GCD (returns non-negative value)
 inline long long gcdLong(long long a, long long b) {
@@ -30,24 +29,6 @@ inline long long eulerPhi(long long n) {
     if (temp > 1) {
         res = res / temp * (temp - 1);
     }
-    return res;
-}
-
-inline long long modAdd(long long a, long long b, long long mod) {
-    long long res = (a % mod + b % mod) % mod;
-    if (res < 0) res += mod;
-    return res;
-}
-
-inline long long modSub(long long a, long long b, long long mod) {
-    long long res = (a % mod - b % mod) % mod;
-    if (res < 0) res += mod;
-    return res;
-}
-
-inline long long modMul(long long a, long long b, long long mod) {
-    long long res = ((a % mod) * (b % mod)) % mod;
-    if (res < 0) res += mod;
     return res;
 }
 

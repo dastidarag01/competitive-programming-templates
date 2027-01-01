@@ -1,46 +1,46 @@
 #pragma once
 #include <vector>
-#include "math/number_theory.hpp"
+#include "math/modint.hpp"
 
-// O(maxN) precomputation for O(1) nCr and nPr queries modulo a prime
+// O(maxN) precomputation for O(1) nCr and nPr queries returning ModInt<MOD> (prime MOD)
+template <long long MOD>
 class Combinatorics {
 private:
     int limit;
-    long long mod;
-    vector<long long> fact, invFact;
+    vector<ModInt<MOD>> fact, invFact;
 
 public:
-    Combinatorics(int maxN, long long modulus)
-        : limit(maxN), mod(modulus), fact(maxN + 1, 1), invFact(maxN + 1, 1) {
+    explicit Combinatorics(int maxN)
+        : limit(maxN), fact(maxN + 1, 1), invFact(maxN + 1, 1) {
         for (int i = 1; i <= limit; i++) {
-            fact[i] = (fact[i - 1] * i) % mod;
+            fact[i] = fact[i - 1] * i;
         }
-        invFact[limit] = modInv(fact[limit], mod);
+        invFact[limit] = fact[limit].inv();
         for (int i = limit; i >= 1; i--) {
-            invFact[i - 1] = (invFact[i] * i) % mod;
+            invFact[i - 1] = invFact[i] * i;
         }
     }
 
-    long long factorial(int n) const {
+    ModInt<MOD> factorial(int n) const {
         return fact[n];
     }
 
-    long long invFactorial(int n) const {
+    ModInt<MOD> invFactorial(int n) const {
         return invFact[n];
     }
 
-    long long nCr(int n, int r) const {
-        if (r < 0 || r > n || n < 0 || n > limit) return 0;
-        return (((fact[n] * invFact[r]) % mod) * invFact[n - r]) % mod;
+    ModInt<MOD> nCr(int n, int r) const {
+        if (r < 0 || r > n || n < 0 || n > limit) return ModInt<MOD>(0);
+        return fact[n] * invFact[r] * invFact[n - r];
     }
 
-    long long nPr(int n, int r) const {
-        if (r < 0 || r > n || n < 0 || n > limit) return 0;
-        return (fact[n] * invFact[n - r]) % mod;
+    ModInt<MOD> nPr(int n, int r) const {
+        if (r < 0 || r > n || n < 0 || n > limit) return ModInt<MOD>(0);
+        return fact[n] * invFact[n - r];
     }
 };
 
-// Pascal's triangle table for O(1) nCr modulo any integer (works for composite mod)
+// Pascal's triangle table for O(1) nCr modulo any integer (works for composite/runtime mod)
 class PascalTable {
 private:
     int limit;

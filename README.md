@@ -53,9 +53,10 @@ A modular, **macro-agnostic** C++17 library of data structures and algorithms fo
 ### Math & Number Theory (`math/`)
 | File | Symbol | Complexity | Description |
 | :--- | :--- | :--- | :--- |
-| [number_theory.hpp](math/number_theory.hpp) | `gcdLong`, `eulerPhi`, `mod*` | `O(log n)` / `O(sqrt(n))` | GCD, Euler's totient, modular arithmetic, `modPow`, `modInv` |
+| [modint.hpp](math/modint.hpp) | `ModInt<MOD>` | `O(1)` op, `O(log exp)` `pow`/`inv` | Compile-time modular integer with overloaded operators and stream I/O |
+| [number_theory.hpp](math/number_theory.hpp) | `gcdLong`, `eulerPhi`, `modPow`, `modInv` | `O(log n)` / `O(sqrt(n))` | GCD, Euler's totient, standalone binary exponentiation & Fermat inverse |
 | [sieve.hpp](math/sieve.hpp) | `Sieve` | `O(n log log n)` build, `O(log x)` factor | Smallest prime factor sieve + prime factorization |
-| [combinatorics.hpp](math/combinatorics.hpp) | `Combinatorics`, `PascalTable` | `O(1)` query | Factorial/inverse-factorial `nCr`/`nPr` (prime mod) & Pascal table (any mod) |
+| [combinatorics.hpp](math/combinatorics.hpp) | `Combinatorics<MOD>`, `PascalTable` | `O(1)` query | `ModInt<MOD>` `nCr`/`nPr` (prime mod) & runtime-mod Pascal table |
 
 ### Strings (`string/`)
 | File | Symbol | Complexity | Description |
